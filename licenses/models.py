@@ -40,7 +40,7 @@ class Profile(TimeStamped):
     role = models.ForeignKey(Role, on_delete=models.PROTECT)
     failed_attempts = models.PositiveSmallIntegerField(default=0)
     locked_until = models.DateTimeField(null=True, blank=True)
-
+    requested_role = models.CharField(max_length=30, blank=True)
 
 class Employee(SoftDelete):
     user = models.OneToOneField(User, null=True, blank=True, on_delete=models.SET_NULL)

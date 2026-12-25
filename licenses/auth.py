@@ -21,9 +21,11 @@ def role_of(user):
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
 
+    requested_role = serializers.ChoiceField(["Employee", "Manager", "Admin"], write_only=True, default="Employee")
+
     class Meta:
         model = User
-        fields = ["username", "email", "password"]
+        fields = ["username", "email", "password", "requested_role"]
 
     def validate_password(self, value):
         validate_password(value)
@@ -31,9 +33,11 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     @transaction.atomic
     def create(self, data):
+        wanted = data.pop("requested_role")
         user = User.objects.create_user(**data)
         role, _ = Role.objects.get_or_create(name="Employee")
-        Profile.objects.create(user=user, role=role)
+        Profile.objects.create(user=user, role=role,
+                               requested_role="" if wanted == "Employee" else wanted)
         return user
 
 
