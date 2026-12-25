@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'rest_framework',   # builds the REST API
     'corsheaders',      # lets Angular (another port) read the replies
     'licenses',         # our own app
+    'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
 ]
 
 MIDDLEWARE = [
